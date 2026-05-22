@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.wandkit.flabic.com)",
+      "Bash(curl -s \"https://api.wandkit.flabic.com/api/openapi.yaml\")"
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join LogAir</title>
+  <style>
+    :root {
+      --brand-50: #E6F3FF;
+      --brand-500: #164AFF;
+      --brand-600: #123BCC;
+      --brand-700: #0D2C99;
+      --gray-50: #FAFAFA;
+      --gray-200: #E9EAEB;
+      --gray-600: #535862;
+      --gray-900: #181D27;
+      --error-600: #D92D20;
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--brand-600);
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--brand-500);
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--gray-900);
+    }
+
+    h1 .inviter { color: var(--brand-600); }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: var(--gray-600);
+      font-size: 15px;
+    }
+
+    .otp {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 0 0 28px;
+    }
+
+    .otp-cell {
+      flex: 1;
+      max-width: 48px;
+      aspect-ratio: 1 / 1.15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gray-900);
+      letter-spacing: 0;
+      text-transform: uppercase;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 12px rgba(16, 24, 40, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 20px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 16px;
+      color: #fff;
+      background: var(--brand-500);
+      border: 1px solid var(--brand-500);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 120ms ease, transform 80ms ease, opacity 120ms ease;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    .btn:hover:not(:disabled) { background: var(--brand-600); border-color: var(--brand-600); }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .status {
+      margin: 16px 0 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray-600);
+      min-height: 18px;
+    }
+    .status.error { color: var(--error-600); }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--gray-200) 0%, #f4f4f5 50%, var(--gray-200) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+      border-radius: 8px;
+    }
+    .skeleton.title { height: 28px; width: 80%; margin: 0 0 12px; }
+    .skeleton.sub { height: 16px; width: 60%; margin: 0 0 28px; }
+    .skeleton.otp { height: 56px; width: 100%; margin: 0 0 28px; }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @media (max-width: 380px) {
+      .card { padding: 24px 20px; }
+      h1 { font-size: 24px; }
+      .otp-cell { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>LogAir</span>
+      </div>
+
+      <div id="content">
+        <div class="skeleton title"></div>
+        <div class="skeleton sub"></div>
+        <div class="skeleton otp"></div>
+      </div>
+
+      <button id="cta" class="btn" disabled>Download LogAir</button>
+      <p id="status" class="status"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createWandKit } from './wandkit.js';
+
+    const IOS_URL = 'https://apps.apple.com/app/id000000000';
+    const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.example';
+    const FALLBACK_URL = 'https://example.com';
+
+    const wandkit = createWandKit();
+    const params = new URLSearchParams(window.location.search);
+    const invite = params.get('invite');
+
+    const contentEl = document.getElementById('content');
+    const ctaEl = document.getElementById('cta');
+    const statusEl = document.getElementById('status');
+
+    function renderError(message) {
+      contentEl.innerHTML = `
+        <h1>Something went wrong</h1>
+        <p class="subtitle">${message}</p>
+      `;
+    }
+
+    function renderInvite({ inviterName, code }) {
+      const cells = code.split('').map((ch) =>
+        `<div class="otp-cell">${ch}</div>`
+      ).join('');
+      contentEl.innerHTML = `
+        <h1><span class="inviter">${inviterName}</span> is inviting you to join LogAir</h1>
+        <p class="subtitle">Use the invite code below when you sign up.</p>
+        <div class="otp">${cells}</div>
+      `;
+    }
+
+    if (!invite) {
+      renderError('Missing invite code in URL. Add ?invite=<code> to the URL.');
+    } else {
+      wandkit.getReferral(invite).then((info) => {
+        const inviterName =
+          info?.properties?.inviterName ||
+          info?.properties?.inviter_name ||
+          info?.inviter_name ||
+          'Someone';
+        const code =
+          info?.code ||
+          info?.referral_code ||
+          info?.properties?.code ||
+          invite;
+        renderInvite({ inviterName, code });
+        ctaEl.disabled = false;
+      }).catch((err) => {
+        renderError(err.message || 'Could not load invite.');
+      });
+    }
+
+    ctaEl.addEventListener('click', async () => {
+      ctaEl.disabled = true;
+      statusEl.classList.remove('error');
+      statusEl.textContent = 'Redirecting…';
+      try {
+        await wandkit.redirectToStore({
+          shortPath: invite,
+          iosUrl: IOS_URL,
+          androidUrl: ANDROID_URL,
+          fallbackUrl: FALLBACK_URL,
+        });
+      } catch (err) {
+        statusEl.classList.add('error');
+        statusEl.textContent = err.message;
+        ctaEl.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
