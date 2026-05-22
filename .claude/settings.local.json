@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:api.wandkit.flabic.com)",
-      "Bash(curl -s \"https://api.wandkit.flabic.com/api/openapi.yaml\")"
+      "Bash(curl -s \"https://api.wandkit.flabic.com/api/openapi.yaml\")",
+      "Bash(docker build:*)",
+      "Bash(docker run:*)",
+      "Bash(curl -sI http://localhost:8765/)",
+      "Bash(docker stop:*)"
     ]
   }
 }
